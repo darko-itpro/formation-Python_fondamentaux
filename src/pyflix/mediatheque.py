@@ -10,4 +10,9 @@ class Episode:
 
 
 class TvShow:
-    pass
+    def __init__(self, name:str):
+        pass
+
+    def add_episode(self, title: str, season_number: int, number: int,
+                 duration: int = None, year: int = None):
+        pass
