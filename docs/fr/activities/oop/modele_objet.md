@@ -28,8 +28,9 @@ Ce diagramme ne décrit cependant pas les constructeurs. Ceux-ci doivent être :
 TvShow(name:str)
 Episode(title:str, season_number:int, number:int, duration:int=None, year:int=None)
 ```
-Notez que l'ordre des attributs dans le diagramme et l'ordre des paramètres du constructeur peuvent 
-n'avoir aucun rapport entre eux.
+Notez que les attributs ne sont pas forcément attendus comme paramètres du constructeur et que leur 
+ordre dans le diagramme et en tant que paramètres du constructeur peuvent n'avoir aucun rapport 
+entre eux.
 
 Une implémentation est présente dans le fichier `src/pyflix/mediatheque`. Mais elle est incomplète.
 
@@ -37,8 +38,8 @@ Une implémentation est présente dans le fichier `src/pyflix/mediatheque`. Mais
 
 Vous allez compléter la classe `TvShow`. Pour cela :
 
- * Ajoutez l'initialiseur comme décrit ci-dessus.
- * Ajoutez la méthode `add_epiosode()` selon la déscription du diagramme. Celle-ci doit ajouter un 
-   épisode à la liste de l'attribut `episodes`.
+ * Complétez l'initialiseur comme décrit ci-dessus.
+ * Ajoutez le contenu de la méthode `add_epiosode()` selon la déscription du diagramme. Cette 
+   méthode doit ajouter un épisode à la liste de l'attribut `episodes`.
 
 Essayez d'avoir une approche dirigée par les tests

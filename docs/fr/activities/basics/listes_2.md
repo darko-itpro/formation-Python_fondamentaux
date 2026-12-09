@@ -21,8 +21,17 @@ import pyflix.datasource as ds
 ds.get_season()
 ```
 
-Pour l'utilisation de cette fonction, vous pouvez consulter
-[la page dédiée du wiki](https://github.com/darko-itpro/pyschool-lib/wiki/Le-module-pyflix.datasource)
+Qui vous retournera une liste de la sorte :
+
+```python
+['The Conjugal Configuration',
+ 'The Wedding Gift Wormhole',
+ 'The Procreation Calculation',
+# ...
+ 'The Maternal Conclusion',
+ 'The Change Constant',
+ 'The Stockholm Syndrome']
+```
 
 ### Créez une référence de la donnée
 Affectez le retour de cette fonction à une variable `bbt_s12`. Il s’agit de la donnée de référence

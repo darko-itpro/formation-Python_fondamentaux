@@ -17,9 +17,21 @@ Vous pouvez obtenir les épisodes de The Big Bang Theory de la manière suivante
 pyflix.datasource.get_season('The Big Bang Theory', "Sheldon Cooper")
 ```
 
+Vous obtiendrez alors une liste ressemblant à ceci :
+
+```python
+[{'title': 'The Conjugal Configuration', 'duration': 20, 'viewed': True},
+ {'title': 'The Wedding Gift Wormhole', 'duration': 21, 'viewed': True},
+ {'title': 'The Procreation Calculation', 'duration': 20, 'viewed': True},
+# ...
+ {'title': 'The Maternal Conclusion', 'duration': 20, 'viewed': False},
+ {'title': 'The Change Constant', 'duration': 19, 'viewed': False},
+ {'title': 'The Stockholm Syndrome', 'duration': 23}]
+```
+
 Nous voulons dans un premier temps écrire une fonction qui prends une saison complète en paramètre
-et retourne la liste des épisodes restant à voir, c'est-à-dire l’extrait de la liste à partir du
-premier épisode non vu.
+et retourne la liste des épisodes restant à voir, c'est-à-dire l’extrait de la liste **à partir du
+premier** épisode non vu.
 
 Vous pouvez récupérer la liste des épisodes de Big Bang Theory pour vous faire des jeux de données.
 Le retour de cette fonction servira de donnée "de prod’".

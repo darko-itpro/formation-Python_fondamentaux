@@ -52,32 +52,3 @@ python -m demos.pyflix
 
 Vous pouvez modifier le module `demos.pyflix.load_and_display` pour utiliser votre implémentation
 de la *médiathèque*… si vous avez bien respecté les specs.
-
-## Un modèle plus complet
-Le modèle suivant ajoute la classe `Playlist`.
-
-```mermaid
-classDiagram
-    direction LR
-    class TvShow{
-        +name : str
-        +episodes : Episode[*] 
-        +add_episode(title, season_number, number, duration, year)
-    }
-    class Episode{
-        +title : str
-        +number : int
-        +season_number : int
-        +duration=None : int
-        +year=None : int
-    }
-    class Playlist{
-        +name : str
-        +episodes : Episode[*] 
-        +add_episode(Episode episode)
-        +watch_next_episode()
-    }
-    TvShow "1" --> "*" Episode : "Contient"
-    Playlist "1" --> "*" Episode
-```
-Le constructeur de `Playlist` est similaire à celui de `TvShow`. La méthode `add_episode()` accepte un objet de type `Episode` car il doit provenir d'un `TvShow`.

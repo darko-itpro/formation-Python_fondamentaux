@@ -49,6 +49,7 @@ nav:
           - Notre modèle objet: fr/activities/oop/modele_objet.md
           - Consolider le modèle: fr/activities/oop/consolidation.md
           - Charger des données: fr/activities/oop/usage.md
+          - Un modèle complet: fr/activities/oop/modele_complet.md
         - Les fichiers:
           - Lecture de fichier: fr/activities/project/files.md
           - Chargement d'objets: fr/activities/project/loader.md
