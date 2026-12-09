@@ -1,4 +1,4 @@
-.PHONY: install-dev setup setup-legacy clean
+.PHONY: install-dev setup clean
 
 install-dev:
 	pip install --upgrade pip
@@ -9,11 +9,6 @@ setup:
 	pip install --upgrade pip
 	pip install . --only-deps
 	pip install --group dev
-
-setup-legacy:
-	pip install --upgrade pip
-	pip install --upgrade -r requirements.txt
-	pip install --upgrade -r requirements-xtra.txt
 
 clean:
 	rm -rf data
