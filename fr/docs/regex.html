@@ -485,9 +485,15 @@ motif : r"CMD-\d{4}"
 </section>
 <section id="référence-précédente" class="level3" data-number="15.2.6">
 <h3 data-number="15.2.6" class="anchored" data-anchor-id="référence-précédente"><span class="header-section-number">15.2.6</span> Référence précédente</h3>
-<p>À l’aide d’un metacaractère appelé <em>backreference</em>, nous pouvons matcher un groupe capturé précédemment. Ce metacaractère s’écrit <code>\n</code> où <code>n</code> est un entier qui représente le match du nième groupe capturé.</p>
-<p>Ce metacaractère permet d’éviter le problème avec un pattern comme <code>([rf]i)+</code> qui capture <code>'riri'</code>, <code>'fifi'</code> mais aussi <code>'rifi'</code> et <code>'firi'</code>.</p>
-<p>Pour identifier spécifiquement <code>'riri'</code> ou <code>'fifi'</code> mais ni <code>'rifi'</code> ou <code>'firi'</code>, le pattern est <code>([rf]i)\1</code>.</p>
+<p>Si nous voulons capturer des chaines qui se répètent comme <code>'riri'</code> ou <code>'fifi'</code>, nous pourrions utiliser un pattern comme <code>([rf]i){2}</code>. Mais si il capture <code>'riri'</code> et <code>'fifi'</code> il capture aussi <code>'rifi'</code> et <code>'firi'</code>. Nous avons besoin que la seconde occurence soit la même que la première occurence capturée.</p>
+<p>Ceci est possible à l’aide d’une <em>backreference</em>. Une <em>backreference</em> peut être soit une référence au <em>numéro</em> de groupe capturé (deux premiers exemples ci-dessous) soit à son étiquette (deux suivants).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>re.search(<span class="vs">r'</span><span class="kw">(</span><span class="pp">[rf]</span><span class="vs">i</span><span class="kw">)</span><span class="ch">\1</span><span class="vs">'</span>, <span class="st">'riri'</span>)    <span class="co"># Match</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>re.search(<span class="vs">r'</span><span class="kw">(</span><span class="pp">[rf]</span><span class="vs">i</span><span class="kw">)</span><span class="ch">\1</span><span class="vs">'</span>, <span class="st">'firi'</span>)    <span class="co"># None</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>re.search(<span class="vs">r'</span><span class="kw">(</span><span class="fu">?P&lt;ref&gt;</span><span class="pp">[rf]</span><span class="vs">i</span><span class="kw">)</span><span class="va">(?P=ref)</span><span class="vs">'</span>, <span class="st">'riri'</span>)    <span class="co"># Match</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>re.search(<span class="vs">r'</span><span class="kw">(</span><span class="fu">?P&lt;ref&gt;</span><span class="pp">[rf]</span><span class="vs">i</span><span class="kw">)</span><span class="va">(?P=ref)</span><span class="vs">'</span>, <span class="st">'rifi'</span>)    <span class="co"># None</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>En passant, pour ajouter <code>'loulou'</code> aux matchs possibles, nous pouvons ajouter le ou : <code>([rf]i|lou)\1</code>.</p>
 </section>
 </section>
@@ -552,10 +558,10 @@ motif : r"CMD-\d{4}"
 </tbody>
 </table>
 <p>Une RegEx peut également être utilisée comme un objet. Un motif utilisé plusieurs fois peut être compilé :</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>cmd_ref <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"CMD-</span><span class="dv">\d</span><span class="op">{4}</span><span class="vs">"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>cmd_ref.search(<span class="st">"Commande CMD-2048"</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>cmd_ref.fullmatch(<span class="st">"CMD-0007"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cmd_ref <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"CMD-</span><span class="dv">\d</span><span class="op">{4}</span><span class="vs">"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>cmd_ref.search(<span class="st">"Commande CMD-2048"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>cmd_ref.fullmatch(<span class="st">"CMD-0007"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>La variable <code>cmd_ref</code> regroupe le motif et ses options. L’objet propose les mêmes méthodes de recherche que les fonctions du module.</p>
 <p>Notez qu’un motif compilé n’est pas plus performant qu’utiliser la fonction. Si la <em>compilation</em> <em>optimise</em> la recherche, il en va de même au niveau du module pour les fonctions.</p>
 </section>
@@ -572,28 +578,28 @@ motif : r"CMD-\d{4}"
 </section>
 <section id="les-sous-groupes" class="level2" data-number="15.5">
 <h2 data-number="15.5" class="anchored" data-anchor-id="les-sous-groupes"><span class="header-section-number">15.5</span> Les sous-groupes</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>texte <span class="op">=</span> <span class="st">"Livraison prévue le 07/11/2026"</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>pattern <span class="op">=</span> <span class="vs">r"</span><span class="kw">(</span><span class="dv">\d</span><span class="op">{2}</span><span class="kw">)</span><span class="vs">/</span><span class="kw">(</span><span class="dv">\d</span><span class="op">{2}</span><span class="kw">)</span><span class="vs">/</span><span class="kw">(</span><span class="dv">\d</span><span class="op">{4}</span><span class="kw">)</span><span class="vs">"</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> re.search(motif, texte)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> m:</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.group(<span class="dv">0</span>))  <span class="co"># 07/11/2026 : motif complet</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.group(<span class="dv">1</span>))  <span class="co"># 07         : premier groupe</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.groups())  <span class="co"># ('07', '11', '2026')</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>texte <span class="op">=</span> <span class="st">"Livraison prévue le 07/11/2026"</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>pattern <span class="op">=</span> <span class="vs">r"</span><span class="kw">(</span><span class="dv">\d</span><span class="op">{2}</span><span class="kw">)</span><span class="vs">/</span><span class="kw">(</span><span class="dv">\d</span><span class="op">{2}</span><span class="kw">)</span><span class="vs">/</span><span class="kw">(</span><span class="dv">\d</span><span class="op">{4}</span><span class="kw">)</span><span class="vs">"</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> re.search(motif, texte)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> m:</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.group(<span class="dv">0</span>))  <span class="co"># 07/11/2026 : motif complet</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.group(<span class="dv">1</span>))  <span class="co"># 07         : premier groupe</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.groups())  <span class="co"># ('07', '11', '2026')</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>La seconde fonction des groupes est donc d’isoler des parties d’intérêt.</p>
 <p>Utiliser un nom rend l’extraction plus explicite qu’un numéro. Nous définissons une étiquette grâce à la syntaxe <code>(?P&lt;name&gt;…)</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>pattern <span class="op">=</span> (<span class="vs">r"</span><span class="kw">(</span><span class="fu">?P&lt;jour&gt;</span><span class="dv">\d</span><span class="op">{2}</span><span class="kw">)</span><span class="vs">/</span><span class="kw">(</span><span class="fu">?P&lt;mois&gt;</span><span class="dv">\d</span><span class="op">{2}</span><span class="kw">)</span><span class="vs">/</span><span class="kw">(</span><span class="fu">?P&lt;annee&gt;</span><span class="dv">\d</span><span class="op">{4}</span><span class="kw">)</span><span class="vs">"</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> re.search(pattern, <span class="st">"Livraison le 07/11/2026"</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> m:</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.group(<span class="st">"annee"</span>))  <span class="co"># 2026</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.groupdict())     <span class="co"># {'jour': '07', 'mois': '11', 'annee': '2026'}</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pattern <span class="op">=</span> (<span class="vs">r"</span><span class="kw">(</span><span class="fu">?P&lt;jour&gt;</span><span class="dv">\d</span><span class="op">{2}</span><span class="kw">)</span><span class="vs">/</span><span class="kw">(</span><span class="fu">?P&lt;mois&gt;</span><span class="dv">\d</span><span class="op">{2}</span><span class="kw">)</span><span class="vs">/</span><span class="kw">(</span><span class="fu">?P&lt;annee&gt;</span><span class="dv">\d</span><span class="op">{4}</span><span class="kw">)</span><span class="vs">"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> re.search(pattern, <span class="st">"Livraison le 07/11/2026"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> m:</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.group(<span class="st">"annee"</span>))  <span class="co"># 2026</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.groupdict())     <span class="co"># {'jour': '07', 'mois': '11', 'annee': '2026'}</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="groupes-non-capturants" class="level3" data-number="15.5.1">
 <h3 data-number="15.5.1" class="anchored" data-anchor-id="groupes-non-capturants"><span class="header-section-number">15.5.1</span> Groupes non-capturants</h3>
 <p>Quand un groupe sert seulement à structurer le motif, <code>(?:...)</code> évite de le capturer :</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pattern <span class="op">=</span> <span class="vs">r"</span>(?:<span class="vs">M</span><span class="cf">|</span><span class="vs">Mme</span>)<span class="vs"> Dupont"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>pattern <span class="op">=</span> <span class="vs">r"</span>(?:<span class="vs">M</span><span class="cf">|</span><span class="vs">Mme</span>)<span class="vs"> Dupont"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>(?:M|Mme)</code> choisit une alternative sans créer de groupe à extraire.</p>
 </section>
 </section>
@@ -610,32 +616,32 @@ motif : r"CMD-\d{4}"
 <li><code>count</code> permet de limiter le nombre de substitutions.</li>
 </ul>
 <p>Le code suivant illustre la substitution avec une chaine de caractères fixe.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>ma_chaine <span class="op">=</span> <span class="st">'pi vaut 3.14 et e vaut 2.72'</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>float_regex.sub(<span class="st">'quelque chose'</span>, ma_chaine)</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Retourne : 'pi vaut quelque chose et e vaut quelque chose'</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Le code suivant illustre une substitution plus intelligente avec une fonction.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>temp_pattern <span class="op">=</span> <span class="vs">r"</span><span class="kw">(</span><span class="fu">?P&lt;temp&gt;</span><span class="pp">[0-9]</span><span class="op">+</span><span class="ch">\.</span><span class="pp">[0-9]</span><span class="op">{2}</span><span class="kw">)</span><span class="vs">°</span><span class="kw">(</span><span class="fu">?P&lt;value&gt;</span><span class="vs">c</span><span class="cf">|</span><span class="vs">F</span><span class="kw">)</span><span class="vs">"</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>ma_chaine <span class="op">=</span> <span class="st">'pi vaut 3.14 et e vaut 2.72'</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>t_regex <span class="op">=</span> re.<span class="bu">compile</span>(temp_pattern)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simplify(temp_match):</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">=</span> <span class="bu">float</span>(temp_match.group(<span class="st">'temp'</span>))</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> temp <span class="op">&gt;</span> <span class="dv">30</span>:</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"Trop chaud"</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> temp <span class="op">&lt;</span> <span class="dv">15</span>:</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"Trop froid"</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> temp_match.group() </span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>t_regex.sub(simplify, <span class="vs">r"Il fait 17</span><span class="dv">.</span><span class="vs">08°c"</span>)</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Retourne: 'Il fait 17.08°c'</span></span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>t_regex.sub(simplify, <span class="vs">r"Il fait 32</span><span class="dv">.</span><span class="vs">08°c"</span>)</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Retourne: 'Il fait Trop chaud'</span></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>t_regex.sub(simplify, <span class="vs">r"Il fait 12</span><span class="dv">.</span><span class="vs">08°c"</span>)</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Retourne: 'Il fait Trop froid'</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>float_regex.sub(<span class="st">'quelque chose'</span>, ma_chaine)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Retourne : 'pi vaut quelque chose et e vaut quelque chose'</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Le code suivant illustre une substitution plus intelligente avec une fonction.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>temp_pattern <span class="op">=</span> <span class="vs">r"</span><span class="kw">(</span><span class="fu">?P&lt;temp&gt;</span><span class="pp">[0-9]</span><span class="op">+</span><span class="ch">\.</span><span class="pp">[0-9]</span><span class="op">{2}</span><span class="kw">)</span><span class="vs">°</span><span class="kw">(</span><span class="fu">?P&lt;value&gt;</span><span class="vs">c</span><span class="cf">|</span><span class="vs">F</span><span class="kw">)</span><span class="vs">"</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>t_regex <span class="op">=</span> re.<span class="bu">compile</span>(temp_pattern)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simplify(temp_match):</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    temp <span class="op">=</span> <span class="bu">float</span>(temp_match.group(<span class="st">'temp'</span>))</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> temp <span class="op">&gt;</span> <span class="dv">30</span>:</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"Trop chaud"</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> temp <span class="op">&lt;</span> <span class="dv">15</span>:</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"Trop froid"</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> temp_match.group() </span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>t_regex.sub(simplify, <span class="vs">r"Il fait 17</span><span class="dv">.</span><span class="vs">08°c"</span>)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Retourne: 'Il fait 17.08°c'</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>t_regex.sub(simplify, <span class="vs">r"Il fait 32</span><span class="dv">.</span><span class="vs">08°c"</span>)</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Retourne: 'Il fait Trop chaud'</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>t_regex.sub(simplify, <span class="vs">r"Il fait 12</span><span class="dv">.</span><span class="vs">08°c"</span>)</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Retourne: 'Il fait Trop froid'</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
