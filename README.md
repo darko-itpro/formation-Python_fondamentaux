@@ -203,30 +203,41 @@ mkdocs build
 L'ensemble des fichiers sera disponible dans le répertoire `site/`.
 
 ## Dépendances du projet
-Un projet Python est accompagné d'un fichier `requirements.txt` déclarant les dépendances de
-développement nécessaires au projet.
 
-Les dépendances dans ce fichier sont les suivantes :
- * [ipython](https://jupyter.org/) : il s'agit d'un shell intéractif avancé préféré au shell
-   intéractif standard.
- * [Pytest](https://docs.pytest.org/) : utilisé pour la partie tests unitaires
- * [Pytz](https://pypi.org/project/pytz/) : utilisé pour la gestion des TimeZone des dates (cette bibliothèque est obsolète
-   depuis la 3.9, présente ici du fait d'une présentation de la gestion _legacy_ des dates.)
- * [flake8](https://flake8.pycqa.org/) : outil de validation statique de code
- * [pylint](https://pypi.org/project/pylint/) : outil d'analyse statique de code
- * [platformdirs](https://pypi.org/project/platformdirs/) : utilisé pour déterminer les répertoires utilisateur en fonction de la plate-forme.
+Ce projet utilise une structure _moderne_ où les dépendances sont déclarées dans le fichier 
+`pyproject.toml`. Le fichier `requirements.txt` est présent pour illustration.
 
-Un fichier `requirements-xtra.py` contient les dépendances optionnelles. Notez que celles-ci
-peuvent être volumineuses (donc prendront du temps et de l'espace disque).
+Les dépendances sont séparées en trois groupes.
+
+Les dépendances principales qui s'installent avec le projet sont :
+
  * [jupyter-lab](https://jupyter.org/) : est l'évolution du projet Jupyter. Il sera utilisé pour ses notebooks,
    documents d'illustration. Cette dépendance installera également le shell intéractif 
    avancé `ipython`.
+ * [platformdirs](https://pypi.org/project/platformdirs/) : utilisé pour déterminer les répertoires utilisateur en fonction de la plate-forme.
  * [rich](https://rich.readthedocs.io/) : bibliothèque destinée à un affichage de texte _riche_,
    c'est-à-dire avec couleur et styles, ainsi que du contenu _avancé_ comme des tableaux.
  * [questionary](https://pypi.org/project/questionary/) : bibliothèque destinée à avoir une
    intéraction dans l'invite de commande.
- * [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) pour la documentation.
 
+Le groupe de dépendances de développement (`dev`) :
+
+ * [ipython](https://jupyter.org/) : il s'agit d'un shell intéractif avancé préféré au shell
+   intéractif standard. Si les dépendances principales sont installées, il est déjà présent 
+   via `jupyter-lab`.
+ * [Pytest](https://docs.pytest.org/) : utilisé pour la partie tests unitaires
+ * [flake8](https://flake8.pycqa.org/) : outil de validation statique de code
+ * [pylint](https://pypi.org/project/pylint/) : outil d'analyse statique de code
+ * [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) pour la documentation. Notez que ce projet est abandonné et sera 
+   probablement migré prochainement sur Zensical qui est son évolution.
+
+Le groupe `legacy` contient une dépendance obsolète. `Pytz` étant destiné aux versions de python 
+antérieures à la 3.9, il est définitivement obsolète depuis 2026. Il est toujours présent pour 
+montrer que l'on peut déclarer plusieurs groupes de dépendances (ce qui était le cas).
+
+ * [Pytz](https://pypi.org/project/pytz/) : utilisé pour la gestion des TimeZone des dates (cette bibliothèque est obsolète
+   depuis la 3.9, présente ici du fait d'une présentation de la gestion _legacy_ des dates.)
+ 
 Les démos de ce projet contiennent également des exemples d'IHM avec PySide6. Les programmes de
 formation proposent en général une introduction aux interfaces graphiques avec TkInter mais il y
 a des demandes pour une bibliothèque plus aboutie. L'installation devra être faite manuellement,

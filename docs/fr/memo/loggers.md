@@ -38,10 +38,10 @@ logging.basicConfig(level=logging.INFO,
 ```
 
 Enfin, pour ne pas mélanger les logs et les affichages si vous en avez besoin, vous pouvez aussi 
-déclarer que les logs seront dirigés dans un fichier :
+déclarer que les logs seront dirigés dans un fichier (voir la [gestion des chemins système](workdirs.md)) :
 
 ```python
-logging.basicConfig(filename="file.log",
+logging.basicConfig(filename= platformdirs.user_log_path('pyflix') / "file.log",
                     level=logging.INFO,
                     format="%(asctime)s - %(levelname)s - %(message)s")
 ```
