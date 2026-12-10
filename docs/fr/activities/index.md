@@ -1,5 +1,9 @@
 # Exercices
 
+## Préparation de l'environnement
+
+Avant de vous attaquer aux exercices, assurez-vous d'avoir [préparé votre espace de travail](../workspace.md)
+
 ## Les fondamentaux
 
  * [01 - Découverte du langage](basics/introduction.md)

@@ -35,7 +35,12 @@ est la suivante :
  * `src` : contient _normalement_ le code source de l'application, mais dans le cadre de ce projet 
    de formation, contient du code de _support_ pour les exercices.  
 
-## Quickstart
+## Mise en place de l'environnement de travail
+
+Si vous découvrez le projet en formation, référez-vous à [la documentation détaillant la mise en place de l'environnement de travail](https://darko-itpro.github.io/formation-Python_fondamentaux/fr/workspace/).
+
+Si vous recréez votre environnement, les étapes sont résumées ci-après.
+
 Voici les étapes à suivre pour préparer l'environnement. Ces étapes ne prennent pas en compte
 l'IDE. Vous trouverez le détail à la suite.
 - Assurez-vous de disposer d'une version de [Python](https://www.python.org) récente accessible dans le path. Dans
@@ -48,101 +53,7 @@ l'IDE. Vous trouverez le détail à la suite.
 
 Vous êtes prêt à travailler.
 
-## Mise en place de l'environnement (version détaillée)
-### Prérequis
-[Python](https://www.python.org) doit être installé sur votre poste.
-
-La formation est prévue pour toutes les versions de Python maintenues (voir le
-[statut des versions](https://devguide.python.org/versions/)) et une version de `pip`>= 26.2
-
-Python ainsi que les dépendances doivent être dans le PATH. Vous pouvez vérifier le bon
-fonctionnement dans un terminal/invite de commande par les instructions du type
-
-```
-python --version
-pip --version
-```
-
-ou
-
-```
-python3 --version
-pip3 --version
-```
-
-### Environnements de développement
-Python ne nécessite aucun IDE en particulier.
-
-Les environnements conseillés sont [PyCharm](https://www.jetbrains.com/fr-fr/pycharm/)
-et [Visual Studio Code](https://code.visualstudio.com/).
-
-PyCharm est un environnement dédié à Python, il intègre donc un certain nombre
-d'outils. PyCharm existe en version licenciée ou Community, cette dernière,
-gratuite et complète, convient amplement à la formation.
-
-VS Code nécessite l'installation d'un plug-in pour la prise en charge de
-Python.
-
-## Environnement virtuel
-Un environnement virtuel permet d'isoler l'environnement du projet de votre
-environnement système. Il permet ainsi d'éviter les conflits de dépendance et
-facilite l'exécution des programmes Python indépendamment des versions de
-l'interpréteur.
-
-Créer un environnement virtuel n'est pas indispensable dans le cadre de cette formation en
-particulier si vous utilisez une machine dédiée à la formation.
-
-Si vous utilisez PyCharm, il vous proposera de créer automatiquement un environnement virtuel.
-
-Si vous avez besoin d'information sur leur création et utilisation, vous pouvez consulter
-[la documentation](https://docs.python.org/fr/3/library/venv.html).
-
-### Installation de dépendances
-[pip](https://pypi.python.org/pypi/pip) est le gestionnaire de dépendances standard qui
-va vous permettre d'installer les dépendances nécessaires à ce projet.
-
-**Attention** : `pip` utilise des ports dédiés pour communiquer avec les
-dépôts. Si vous êtes derrière un Firewall, il sera nécessaire de lui
-communiquer le proxy.
-
-Commencez par mettre à jour `pip` par :
-
-```bash
-pip install --upgrade pip
-```
-
-Vous pouvez installer une dépendance spécifique avec l'instruction
-```shell
-pip install ipython
-```
-
-Cette commande permet d'installer la dépendance `ipython`.
-
-À partir de l'automne 2026, ce projet s'est adapté aux normes en vigueur. Les dépendances sont 
-décrites dans le fichier `pyproject.toml`. Il faudra exécuter deux instructions :
-
-```bash
-pip install -e .
-pip install --group dev
-```
-
-Dans le fichier `pyproject.toml`, les dépendances sont déclarées en deux _groupes_ : les 
-dépendances dites _de prod'_ (celles indispensables au projet) et les dépendances dites _de dev'_.
-
-La première ligne installe les dépendances indispensables au projet tout en installant le projet en 
-mode éditable. La seconde complète avec les dépendances de développement. 
-
-**À titre d'illustration**, le projet conserve le fichier `requirements.txt` qui était la manière 
-historique de référencer les dépendances. Ce fichier n'est plus maintenu. Vous pouvez tout de même 
-l'utiliser avec la commande :
-
-```shell
-pip install -r requirements.txt
-```
-
-Votre environnement est alors prêt à l'emploi.
-
-### Makefile
+## Makefile
 Si vous êtes sur un environnement POSIX (Linux ou MacOs) ou plus généralement si vous utilisez
 l'outil `make`, vous pouvez utiliser le `makefile` fourni : 
  * `make install-dev` : met à jour `pip` et installe le projet en mode éditable ains que toutes les 

@@ -19,60 +19,59 @@ nav:
   - Home: index.md
   - 🇫🇷 En français:
     - fr/index.md
-    - Aides mémoire:
-      - La Programmation Orientée Objet: fr/memo/poo.md
-      - Les tests avec pytest:
-          - fr/memo/tests/index.md
-          - Aide mémoire sur les bases: fr/memo/tests/bases.md
-          - Les tests paramétrés: fr/memo/tests/parametrized_tests.md
-          - Les fixtures: fr/memo/tests/fixtures.md
+    - Votre espace de travail: fr/workspace.md
     - Exercices:
-        - fr/activities/index.md
-        - Les bases:
-          - Découverte du langage: fr/activities/basics/introduction.md
-          - Les listes (1): fr/activities/basics/listes_1.md
-          - Les conditionnelles (1): fr/activities/basics/conditionnelles_1.md
-          - Introduction aux fonctions: fr/activities/basics/fonctions_introduction.md
-          - Introduction aux tests: fr/activities/basics/tests.md
-          - Les conditionnelles (2): fr/activities/basics/conditionnelles_2.md
-          - Le problème des paths: fr/activities/install_project.md
-          - Les dictionnaires: fr/activities/basics/dictionnaires.md
-          - Les listes (2): fr/activities/basics/listes_2.md
-          - Les exceptions (levée): fr/activities/basics/exception_raise.md
-          - Les exceptions (capture): fr/activities/basics/exception_catch.md
-          - Formatage des chaînes de caractères: fr/activities/basics/strings.md
-          - Les boucles: fr/activities/basics/loops.md
-        - Plus spécialisé:
-          - Les List Comprehension: fr/activities/advanced/list_comprehension.md
-          - Les dates: fr/activities/advanced/dates.md
-        - L'objet:
-          - Notre modèle objet: fr/activities/oop/modele_objet.md
-          - Consolider le modèle: fr/activities/oop/consolidation.md
-          - Charger des données: fr/activities/oop/usage.md
-          - Un modèle complet: fr/activities/oop/modele_complet.md
-        - Les fichiers:
-          - Lecture de fichier: fr/activities/project/files.md
-          - Chargement d'objets: fr/activities/project/loader.md
-          - Les expressions rationnelles: fr/activities/project/regex.md
+      - fr/activities/index.md
+      - Les bases:
+        - Découverte du langage: fr/activities/basics/introduction.md
+        - Les listes (1): fr/activities/basics/listes_1.md
+        - Les conditionnelles (1): fr/activities/basics/conditionnelles_1.md
+        - Introduction aux fonctions: fr/activities/basics/fonctions_introduction.md
+        - Introduction aux tests: fr/activities/basics/tests.md
+        - Les conditionnelles (2): fr/activities/basics/conditionnelles_2.md
+        - Le problème des paths: fr/activities/install_project.md
+        - Les dictionnaires: fr/activities/basics/dictionnaires.md
+        - Les listes (2): fr/activities/basics/listes_2.md
+        - Les exceptions (levée): fr/activities/basics/exception_raise.md
+        - Les exceptions (capture): fr/activities/basics/exception_catch.md
+        - Formatage des chaînes de caractères: fr/activities/basics/strings.md
+        - Les boucles: fr/activities/basics/loops.md
+      - Plus spécialisé:
+        - Les List Comprehension: fr/activities/advanced/list_comprehension.md
+        - Les dates: fr/activities/advanced/dates.md
+      - L'objet:
+        - Notre modèle objet: fr/activities/oop/modele_objet.md
+        - Consolider le modèle: fr/activities/oop/consolidation.md
+        - Charger des données: fr/activities/oop/usage.md
+        - Un modèle complet: fr/activities/oop/modele_complet.md
+      - Les fichiers:
+        - Lecture de fichier: fr/activities/project/files.md
+        - Chargement d'objets: fr/activities/project/loader.md
+        - Les expressions rationnelles: fr/activities/project/regex.md
     - Informations complémentaires:
-        - Le package pyflix: fr/pyflix.md
-        - Configuration du PYTHONPATH dans VSCode: fr/vscode.md
-        - Les loggers: fr/memo/loggers.md
-        - Les chemins en fonction des systèmes: fr/memo/workdirs.md
+      - Les tests avec pytest:
+        - fr/memo/tests/index.md
+        - Aide mémoire sur les bases: fr/memo/tests/bases.md
+        - Les tests paramétrés: fr/memo/tests/parametrized_tests.md
+        - Les fixtures: fr/memo/tests/fixtures.md
+      - Le package pyflix: fr/pyflix.md
+      - Configuration du PYTHONPATH dans VSCode: fr/vscode.md
+      - Les loggers: fr/memo/loggers.md
+      - Les chemins en fonction des systèmes: fr/memo/workdirs.md
 
   - 🇬🇧 In English:
     - en/index.md
     - Activities:
-        - en/activities/index.md
-        - Basics:
-            - Discovering the language: en/activities/discovery.md
-            - Lists (1): en/activities/lists_1.md
-            - Conditional statements (1): en/activities/conditional_statement_1.md
-            - Functions, an introduction: en/activities/functions_introduction.md
-            - Conditional statements (2): en/activities/conditional_statement_2.md
-            - Dictionaries: en/activities/dictionaries.md
-            - Lists (2): en/activities/lists_2.md
-            - Exceptions (raise): en/activities/exception_raise.md
-            - Exceptions (catch): en/activities/exception_catch.md
-            - String formatting : en/activities/strings.md
-            - Loops : en/activities/loops.md
+      - en/activities/index.md
+      - Basics:
+        - Discovering the language: en/activities/discovery.md
+        - Lists (1): en/activities/lists_1.md
+        - Conditional statements (1): en/activities/conditional_statement_1.md
+        - Functions, an introduction: en/activities/functions_introduction.md
+        - Conditional statements (2): en/activities/conditional_statement_2.md
+        - Dictionaries: en/activities/dictionaries.md
+        - Lists (2): en/activities/lists_2.md
+        - Exceptions (raise): en/activities/exception_raise.md
+        - Exceptions (catch): en/activities/exception_catch.md
+        - String formatting : en/activities/strings.md
+        - Loops : en/activities/loops.md
