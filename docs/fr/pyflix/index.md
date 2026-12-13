@@ -5,7 +5,7 @@ dans un package dédié qui doit être _installé_.
 
 ## Précision sur la structure du projet
 Le package `pyflix` est dans le répertoire `src`. Cette structure _src-based_ est typique d'un 
-projet destiné au packaging. Le fichier de configuration `pyproject.toml` est configuré pour créer 
+projet destiné au packaging. Le fichier de configuration `../../../pyproject.toml` est configuré pour créer 
 un package avec le contenu du répertoire `src`. Si on se limite à la configuration, le projet 
 actuel tient dans le contenu du `src`.
 
@@ -34,6 +34,6 @@ certains exercices.
 
 ## Ressources pour l'utilisation
 
- * Une [documentation du module](https://darko-itpro.github.io/pyschool-lib/fr/api/pyflixdatasource/).
- * Des [exemples d'usage](https://darko-itpro.github.io/pyschool-lib/fr/tutos/data_load/) pour le
+ * Une [documentation du module](pyflixdatasource.md).
+ * Des [exemples d'usage](data_load.md) pour le
    chargement des données lors de la partie Programmation Orientée Objet.

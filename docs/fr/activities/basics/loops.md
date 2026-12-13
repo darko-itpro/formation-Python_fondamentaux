@@ -1,7 +1,7 @@
 # Les boucles
 
 ## Prérequis
-Vous aurez besoin du package [pyflix](../../pyflix.md)
+Vous aurez besoin du package [pyflix](../../pyflix/index.md)
 
 ## Objectifs
 Dans cet exercice, nous allons simuler le comportement du media-center PyFlix.

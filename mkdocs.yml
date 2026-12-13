@@ -1,6 +1,11 @@
 site_name: Python, les fondamentaux
 repo_url: https://github.com/darko-itpro/formation-Python_fondamentaux
 plugins:
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: sphinx
 theme:
   name: material
   features:
@@ -54,7 +59,12 @@ nav:
         - Aide mémoire sur les bases: fr/memo/tests/bases.md
         - Les tests paramétrés: fr/memo/tests/parametrized_tests.md
         - Les fixtures: fr/memo/tests/fixtures.md
-      - Le package pyflix: fr/pyflix.md
+      - Le package pyflix:
+        - fr/pyflix/index.md
+        - pyflix.datasource: fr/pyflix/pyflixdatasource.md
+        - pyflix.utils: fr/pyflix/utils.md
+        - pyflix.loaders: fr/pyflix/loaders.md
+        - Créer des données PyFlix: fr/pyflix/data_load.md
       - Configuration du PYTHONPATH dans VSCode: fr/vscode.md
       - Les loggers: fr/memo/loggers.md
       - Les chemins en fonction des systèmes: fr/memo/workdirs.md
