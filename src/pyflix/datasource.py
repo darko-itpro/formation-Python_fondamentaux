@@ -104,7 +104,7 @@ def get_start_time() -> str:
 
     return value
 
-def get_season(show_name: str = None, user: str = None) -> list[dict]:
+def get_season(show_name: str|None = None, user: str|None = None) -> list[str]|list[dict]:
     """
     Fonction permettant d'accéder à la saison d'une série. Sans paramètre (ou avec `None`),
     retourne la liste des titres de la saison. Avec, retourne une liste d'épisodes sous forme

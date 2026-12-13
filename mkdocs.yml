@@ -85,3 +85,11 @@ nav:
         - Exceptions (catch): en/activities/exception_catch.md
         - String formatting : en/activities/strings.md
         - Loops : en/activities/loops.md
+    - package documentation:
+      - pyflix package:
+        - en/pyflix/index.md
+        - pyflix.datasource: en/pyflix/pyflixdatasource.md
+        - pyflix.utils: en/pyflix/utils.md
+        - pyflix.loaders: en/pyflix/loaders.md
+        - Create PyFlix data: en/pyflix/data_load.md
+
