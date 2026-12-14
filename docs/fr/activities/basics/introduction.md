@@ -37,5 +37,4 @@ Dans le répertoire exos, vous trouverez un fichier `exo_01b.py`. Ce fichier con
 interagit avec l’utilisateur. Il demande dans le terminal la durée de la formation en jours. Cette
 valeur est affectée à la variable duration.
 
-Utilisez le code existant pour afficher la valeur de cette durée en heures. Faites bien attention à
-la donnée retournée par la fonction…
+Utilisez le code existant pour afficher la valeur de cette durée en heures, une journée de formation faisant 7 heures. Faites bien attention à la donnée retournée par la fonction…
