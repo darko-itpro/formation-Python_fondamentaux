@@ -11,12 +11,11 @@ disponible.
 [![License](https://img.shields.io/github/license/darko-itpro/training-python.svg?style=plastic)](https://github.com/darko-itpro/training-python/blob/master/LICENSE)
 [![Static Badge](https://img.shields.io/badge/Github-Documentation-blue?logo=github)](https://darko-itpro.github.io/formation-Python_fondamentaux/fr/)
 
-Ces sources sont organisées pour proposer des exemples de code sur les thèmes couverts par les formations de base
-Python. Elles respectent avec quelques adaptations l'organisation d'un package.
+Ces sources sont organisées pour proposer des exemples de code sur les thèmes couverts par les formations de base Python. Elles respectent avec quelques adaptations l'organisation d'un package.
 
 ## Récupérez le projet
-En fonction de vos compétences et outils à disposition, vous pouvez soit cloner le projet soit le
-récupérer sous forme d'une archive.
+
+En fonction de vos compétences et outils à disposition, vous pouvez soit cloner le projet soit le récupérer sous forme d'une archive.
 
 Le projet peut être dans l'arborescence que vous souhaitez sur votre disque.
 
