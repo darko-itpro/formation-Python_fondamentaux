@@ -8,7 +8,6 @@ from demos import episode_utils
 print(episode_utils.is_viewed(episode_not_viewed))
 
 import exos.exo_04 as eu
-print("before lazy")
 print("- ", eu.is_viewed(episode_viewed))
 
 
@@ -20,13 +19,3 @@ print("- ", eu.is_viewed(episode_viewed))
 #     import local_cache as datasource
 #
 # datasource.save(data)
-
-
-
-
-
-
-
-
-
-
