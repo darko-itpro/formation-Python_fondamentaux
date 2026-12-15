@@ -1,0 +1,9 @@
+episode_viewed = ["The new Project", 1, 98, True]
+episode_not_viewed = ['Installing the softwares', 2, 42, False]
+
+
+def is_viewed(episode:list) -> bool:
+    return episode[3]
+
+print("episode vu" if is_viewed(episode_viewed) else "episode NON vu")
+print("episode vu" if is_viewed(episode_not_viewed) else "episode NON vu")
