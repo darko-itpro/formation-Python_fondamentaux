@@ -25,10 +25,12 @@ dependencies = [
 dev = [
     "flake8>=7.3.0",
     "ipython>=8.37.0",
-    "mkdocs-material>=9.7.0",
-    "mkdocstrings[python]>=1.0.8",
     "pylint>=4.0.1",
     "pytest>=8.4.2",
+]
+doc = [
+    "mkdocs-material>=9.7.0",
+    "mkdocstrings[python]>=1.0.8",
 ]
 legacy = [
     "pytz>=2026.5",
