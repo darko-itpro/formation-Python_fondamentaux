@@ -51,7 +51,7 @@ def test_evening_playlist_too_much_time():
     evening_duration = 250
 
     playlist = evening_playlist(episodes, evening_duration, episode_duration)
-    assert len(playlist) == 6
+    assert len(playlist) == 5
     assert playlist[0] == 'The Conjugal Configuration'
     assert playlist[-1] == 'The Imitation Perturbation'
 

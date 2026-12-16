@@ -47,3 +47,9 @@ Homepage = "https://github.com/darko-itpro/formation-Python_fondamentaux"
 Documentation = "https://github.com/darko-itpro/formation-Python_fondamentaux/wiki"
 Repository = "https://github.com/darko-itpro/formation-Python_fondamentaux.git"
 Issues = "https://github.com/darko-itpro/formation-Python_fondamentaux/issues"
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = [
+    "tests",
+]
