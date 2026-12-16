@@ -1,7 +1,7 @@
 
 
 def is_viewed(episode:list) -> bool:
-    return len(episode) > 3 and episode[3]
+    return len(episode) > 3 and bool(episode[3])
 
 if __name__ == "__main__":
     episode_viewed = ["The new Project", 1, 98, True]
