@@ -1,6 +1,7 @@
 site_name: Python, les fondamentaux
 repo_url: https://github.com/darko-itpro/formation-Python_fondamentaux
 plugins:
+  - search
   - mkdocstrings:
       handlers:
         python:
