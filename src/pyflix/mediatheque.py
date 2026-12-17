@@ -8,11 +8,31 @@ class Episode:
         self.duration = duration
         self.year = year
 
+        if self.number < 0:
+            raise ValueError(f"The number cannot be negative, got {self.number}")
+
+    def __eq__(self, other: object, /) -> bool:
+        return self.number == other.number and self.season_number == other.season_number
+
 
 class TvShow:
     def __init__(self, name:str):
-        pass
+        self.episodes = []
+        self.name = name.title()
 
     def add_episode(self, title: str, season_number: int, number: int,
                  duration: int = None, year: int = None):
-        pass
+        new_episode = Episode(title, season_number, number, duration, year)
+
+        if new_episode in self.episodes:
+            raise ValueError(f"Episode {new_episode.title} already exists")
+
+        self.episodes.append(new_episode)
+
+if __name__ == "__main__":
+    show = TvShow('One Piece')
+    show.add_episode('Grand Line', 1, 2)
+    print(show.episodes[0])
+    show.add_episode('Grand Line', 1, 2)
+
+    print(Episode('Grand Line', 1, 2) == Episode('Grand Line', 1, 2))
