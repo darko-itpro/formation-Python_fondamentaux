@@ -1,3 +1,4 @@
+import pytest
 from pyflix.mediatheque import TvShow
 
 def test_create_show():
@@ -12,3 +13,10 @@ def test_add_episode():
 
     assert len(show.episodes) == 1
     assert show.episodes[0].title == "Episode 1"
+
+def test_duplicate_episode_must_raise():
+    show = TvShow("One piece")
+    show.add_episode("Episode 1", 1, 2)
+
+    with pytest.raises(ValueError):
+        show.add_episode("Episode 1", 1, 2)
