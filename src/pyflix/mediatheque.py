@@ -18,6 +18,9 @@ class Episode:
         return self.number == other.number and self.season_number == other.season_number
 
 
+class DuplicateEpisodeError(ValueError):
+    pass
+
 class TvShow:
     def __init__(self, name:str):
         self._episodes = []
@@ -36,7 +39,7 @@ class TvShow:
         new_episode = Episode(title, season_number, number, duration, year)
 
         if new_episode in self._episodes:
-            raise ValueError(f"Episode {new_episode.title} already exists")
+            raise DuplicateEpisodeError(f"Episode {new_episode.title} already exists")
 
         self._episodes.append(new_episode)
 

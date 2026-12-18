@@ -1,5 +1,6 @@
 import pytest
-from pyflix.mediatheque import TvShow
+from pyflix.mediatheque import TvShow, DuplicateEpisodeError
+
 
 def test_create_show():
     show = TvShow("One piece")
@@ -18,5 +19,5 @@ def test_duplicate_episode_must_raise():
     show = TvShow("One piece")
     show.add_episode("Episode 1", 1, 2)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(DuplicateEpisodeError):
         show.add_episode("Episode 1", 1, 2)
