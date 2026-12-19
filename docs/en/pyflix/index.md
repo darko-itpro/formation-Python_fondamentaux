@@ -27,3 +27,9 @@ cli.display_show(my_show)
 shows = {my_show.name:my_show}
 cli.display_shows(shows)
 ```
+
+## Resources for use
+
+ * [Module documentation](https://darko-itpro.github.io/pyschool-lib/en/api/pyflixdatasource/).
+ * [Usage examples](https://darko-itpro.github.io/pyschool-lib/en/tutos/data_load/) for
+   loading data in the Object-Oriented Programming section.

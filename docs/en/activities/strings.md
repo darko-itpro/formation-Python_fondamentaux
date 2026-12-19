@@ -36,7 +36,7 @@ speed with its unit, rounding to two decimal places.
 
 ---
 ## Second Exercise
-You will need the [pyflix](../pyflix.md) package
+You will need the [pyflix](../pyflix/index.md) package
 
 I want to determine what time I’ll go to bed after watching a few episodes of my 
 series.

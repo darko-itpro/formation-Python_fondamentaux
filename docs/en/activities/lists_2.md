@@ -2,7 +2,7 @@
 
 ## Before You Begin
 For this exercise (and some of the following exercises), you will need an 
-additional resource: the [pyflix](../pyflix.md) package
+additional resource: the [pyflix](../pyflix/index.md) package
 
 ## Overview
 We are going to launch a video streaming service, PyFlix, similar to Netflix but written in Python. 

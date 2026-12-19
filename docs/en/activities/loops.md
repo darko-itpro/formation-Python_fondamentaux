@@ -1,7 +1,7 @@
 # Loops
 
 ## Prerequisites
-You will need the [pyflix](../pyflix.md) package
+You will need the [pyflix](../pyflix/index.md) package
 
 ## Objectives
 In this exercise, we will simulate the behavior of the PyFlix media center.
