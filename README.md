@@ -27,7 +27,7 @@ est la suivante :
  et la manipulation de fichiers.
  * `demos` : est un package contenant des fichiers de démonstration et
  d'illustration. Ce package contient également des exemples Tkinter.
- * `docs` : documentation réalisée à l'aide de [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
+ * `docs` : documentation réalisée à l'aide de [Zensical](https://zensical.org/).
  * `exos` : est votre répertoire de travail. Il est destiné à contenir le
  code que vous allez produire durant la formation et vous permettre de le
  retrouver dans cet emplacement unique.
@@ -78,7 +78,7 @@ jupyter-lab
 ## Documentation
 
 Un bon projet est accompagné d'une bonne documentation… Dans le cadre de ce projet, la 
-documentation _principale_ est générée par [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
+documentation _principale_ est générée par [Zensical](https://zensical.org/).
 
 Les fichiers se situent dans le répertoire `docs/` et sont au format `rst`. Vous pouvez donc les 
 consulter directement dans vos IDEs, PyCharm et VS Code ont un panneau de prévisualisation.
@@ -93,21 +93,16 @@ Après vous êtes assuré d'avoir installé les dépendances (`mkdocs-material`q
 `requirements-xtra.txt`), dans une invite de commande, exécutez :
 
 ```shell
-mkdocs serve
+zensical serve
 ```
 
 Le log de lancement vous indiquera à quelle adresse vous pouvez consulter la doc (normalement, 
 `http://127.0.0.1:8000/`).
 
-Si vous souhaitez la modifier et voir la mise à jour de vos documents, exécutez :
-```shell
-mkdocs serve --livereload
-```
-
 ### Créer localement le site de documentation
 Vous pouvez générer le site de documentation avec la commande :
 ```shell
-mkdocs build
+zensical build
 ```
 
 L'ensemble des fichiers sera disponible dans le répertoire `site/`.
@@ -138,8 +133,11 @@ Le groupe de dépendances de développement (`dev`) :
  * [Pytest](https://docs.pytest.org/) : utilisé pour la partie tests unitaires
  * [flake8](https://flake8.pycqa.org/) : outil de validation statique de code
  * [pylint](https://pypi.org/project/pylint/) : outil d'analyse statique de code
- * [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) pour la documentation. Notez que ce projet est abandonné et sera 
-   probablement migré prochainement sur Zensical qui est son évolution.
+
+Le groupe de dépendances pour la documentation (`doc`) est un groupe à part entière car il sert à configurer les actions GitHub :
+
+ * [Zensical](https://zensical.org/) pour la documentation.
+ * [mkdocstrings](https://mkdocstrings.github.io/) qui est un plugin utilisé par Zensical pour inclure les docstring.
 
 Le groupe `legacy` contient une dépendance obsolète. `Pytz` étant destiné aux versions de python 
 antérieures à la 3.9, il est définitivement obsolète depuis 2026. Il est toujours présent pour 
