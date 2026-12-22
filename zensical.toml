@@ -1,0 +1,219 @@
+[project]
+site_url = "https://darko-itpro.github.io/formation-Python_fondamentaux/"
+site_name = "Formation Python, les fondamentaux"
+# site_description = "Your project description"
+site_author = "Darko Stankovski"
+
+# copyright = "Copyright &copy; 2026 Your name"
+
+repo_url = "https://github.com/darko-itpro/formation-Python_fondamentaux"
+# repo_name = "user/repo"
+# edit_uri = "edit/main/docs/"
+
+nav = [
+  { "🏠 Home" = "index.md" },
+  { "🇫🇷 En français" = [
+    "fr/index.md",
+    { "Votre espace de travail" = "fr/workspace.md" },
+    { "Exercices" = [
+      "fr/activities/index.md",
+      {"Les bases" = [
+        {"Découverte du langage" = "fr/activities/basics/introduction.md"},
+        {"Les listes (1)" = "fr/activities/basics/listes_1.md"},
+        {"Les conditionnelles (1)" = "fr/activities/basics/conditionnelles_1.md"},
+        {"Introduction aux fonctions" = "fr/activities/basics/fonctions_introduction.md"},
+        {"Introduction aux tests" = "fr/activities/basics/tests.md"},
+        {"Les conditionnelles (2)" = "fr/activities/basics/conditionnelles_2.md"},
+        {"Le problème des paths" = "fr/activities/install_project.md"},
+        {"Les dictionnaires" = "fr/activities/basics/dictionnaires.md"},
+        {"Les listes (2)" = "fr/activities/basics/listes_2.md"},
+        {"Les exceptions (levée)" = "fr/activities/basics/exception_raise.md"},
+        {"Les exceptions (capture)" = "fr/activities/basics/exception_catch.md"},
+        {"Formatage des chaînes de caractères" = "fr/activities/basics/strings.md"},
+        {"Les boucles" = "fr/activities/basics/loops.md"},
+      ]},
+      {"Plus spécialisé" = [
+        {"Les List Comprehension" = "fr/activities/advanced/list_comprehension.md"},
+        {"Les dates" = "fr/activities/advanced/dates.md"},
+      ] },
+      {"L'objet" = [
+        {"Notre modèle objet" = "fr/activities/oop/modele_objet.md"},
+        {"Consolider le modèle" = "fr/activities/oop/consolidation.md"},
+        {"Charger des données" = "fr/activities/oop/usage.md"},
+        {"Un modèle complet" = "fr/activities/oop/modele_complet.md"},
+      ]},
+      {"Les fichiers" = [
+        {"Lecture de fichier" = "fr/activities/project/files.md"},
+        {"Chargement d'objets" = "fr/activities/project/loader.md"},
+        {"Les expressions rationnelles" = "fr/activities/project/regex.md"},
+      ]},
+    ] },
+    { "Informations complémentaires" = [
+      { "Les tests avec pytest" = [
+        "fr/memo/tests/index.md",
+        { "Aide mémoire sur les bases" = "fr/memo/tests/bases.md" },
+        { "Les tests paramétrés" = "fr/memo/tests/parametrized_tests.md" },
+        { "Les fixtures" = "fr/memo/tests/fixtures.md" },
+      ] },
+      {"Le package pyflix" = [
+        "fr/pyflix/index.md",
+        {"pyflix.datasource" = "fr/pyflix/pyflixdatasource.md"},
+        {"pyflix.utils" = "fr/pyflix/utils.md"},
+        {"pyflix.loaders" = "fr/pyflix/loaders.md"},
+        {"Créer des données PyFlix" = "fr/pyflix/data_load.md"},
+      ]},
+      {"Configuration du PYTHONPATH dans VSCode" = "fr/vscode.md"},
+      {"Les loggers" = "fr/memo/loggers.md"},
+      {"Les chemins en fonction des systèmes" = "fr/memo/workdirs.md"},
+      ]
+    },
+  ] },
+  { "🇬🇧 In English" = [
+    "en/index.md",
+    {"Activities" = [
+      "en/activities/index.md",
+      {"Basics" = [
+        {"Discovering the language" = "en/activities/discovery.md"},
+        {"Lists (1)" = "en/activities/lists_1.md"},
+        {"Conditional statements (1)" = "en/activities/conditional_statement_1.md"},
+        {"Functions, an introduction" = "en/activities/functions_introduction.md"},
+        {"Conditional statements (2)" = "en/activities/conditional_statement_2.md"},
+        {"Dictionaries" = "en/activities/dictionaries.md"},
+        {"Lists (2)" = "en/activities/lists_2.md"},
+        {"Exceptions (raise)" = "en/activities/exception_raise.md"},
+        {"Exceptions (catch)" = "en/activities/exception_catch.md"},
+        {"String formatting " = "en/activities/strings.md"},
+        {"Loops" = "en/activities/loops.md"},
+      ]},
+    ]},
+    {"package documentation" = [
+      {"pyflix package" = [
+        "en/pyflix/index.md",
+        {"pyflix.datasource" = "en/pyflix/pyflixdatasource.md"},
+        {"pyflix.utils" = "en/pyflix/utils.md"},
+        {"pyflix.loaders" = "en/pyflix/loaders.md"},
+        {"Create PyFlix data" = "en/pyflix/data_load.md"},
+      ]},
+    ]},
+  ] },
+]
+
+# extra_css = ["stylesheets/extra.css"]
+# extra_javascript = ["javascripts/extra.js"]
+
+[project.theme]
+# variant = "classic"
+# custom_dir = "overrides"
+# favicon = "images/favicon.png"
+language = "fr"
+features = [
+  "announce.dismiss",
+  # "content.action.edit",
+  # "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  # "header.autohide",
+  # "navigation.expand",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  # "navigation.instant.progress",
+  "navigation.path",
+  # "navigation.prune",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  # "toc.follow",
+  # "toc.integrate",
+]
+
+# logo = "assets/logo.png"
+
+# [project.theme.icon]
+# logo = "lucide/smile"
+
+# [project.theme.font]
+# text = "Inter"
+# code = "Jetbrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/darko-itpro/"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/darko-stankovski-86050a2/"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/x-twitter"
+link = "https://x.com/DarkOfTheUnseen"
+
+[project.plugins.search]
+enabled = true
+
+[project.plugins.mkdocstrings]
+enabled = true
+handlers = {
+  python = {
+    options = {
+      docstring_style = "sphinx",
+      show_source = false
+    }
+  }
+}
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+# pymdownx.snippets.base_path = "includes"
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}

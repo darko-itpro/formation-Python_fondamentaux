@@ -29,6 +29,10 @@ dev = [
     "pytest>=8.4.2",
 ]
 doc = [
+    "zensical",
+    "mkdocstrings[python]>=1.0.8",
+]
+doc_legacy = [
     "mkdocs-material>=9.7.0",
     "mkdocstrings[python]>=1.0.8",
 ]
