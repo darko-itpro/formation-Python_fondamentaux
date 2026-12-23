@@ -180,6 +180,7 @@ enabled = true
 enabled = true
 handlers = {
   python = {
+    paths = ["src"],
     options = {
       docstring_style = "sphinx",
       show_source = false
