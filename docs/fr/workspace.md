@@ -112,8 +112,8 @@ pip install -e .
 pip install --group dev
 ```
 
-Dans le fichier `pyproject.toml`, les dépendances sont déclarées en deux _groupes_ : les 
-dépendances dites _de prod'_ (celles indispensables au projet) et les dépendances dites _de dev'_.
+Dans le fichier `pyproject.toml`, les dépendances sont déclarées en trois _groupes_ : les 
+dépendances dites _de prod'_ (celles indispensables au projet) et les dépendances dites _de dev'_. Il y a également un groupe dédié aux dépendances pour la _doc_.
 
 La première ligne installe les dépendances indispensables au projet tout en installant le projet en 
 mode éditable. La seconde complète avec les dépendances de développement.

@@ -19,7 +19,7 @@ This is a training project. Therefore, its structure does not follow the convent
 
  * `assets`: contains files needed for file browsing and manipulation.
  * `demos`: is a package containing demonstration and illustrative files. This package also contains Tkinter examples.
- * `docs`: documentation currently created using [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
+ * `docs`: documentation currently created using [Zensical](https://zensical.org/).
  * `exos`: is your working directory. It is intended to hold the code you will produce during the course and allow you to find it in this single location.
  * `src`: _normally_ contains the application’s source code, but for the purposes of this training project, it contains _support_ code for the exercises.
 
